@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Movie Checklist — Fase 1 (Local)</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="Checklist local de películas — agregar, marcar vistas, ver listas" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Movie Checklist — Fase 1</h1>
+      <p class="lead">Agregar películas, marcarlas como vistas y ver listas (local).</p>
+    </header>
+
+    <section class="add">
+      <form id="addForm">
+        <input id="movieInput" type="text" placeholder="Título de la película" aria-label="Título de la película" required>
+        <button type="submit">Agregar</button>
+      </form>
+    </section>
+
+    <section class="lists">
+      <div class="list">
+        <h2>Pendientes</h2>
+        <ul id="pendingList" class="items"></ul>
+      </div>
+
+      <div class="list">
+        <h2>Vistas</h2>
+        <ul id="viewedList" class="items"></ul>
+      </div>
+    </section>
+
+    <footer>
+      <button id="clearAll" class="muted">Borrar todo</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

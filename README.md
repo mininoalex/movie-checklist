@@ -14,3 +14,15 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+---
+
+## Fase 1 — Versión local (HTML + CSS + JS)
+
+He añadido una maqueta funcional local en `phase1/` para practicar la lógica básica sin React ni backend.
+
+- Archivos: [phase1/index.html](phase1/index.html), [phase1/style.css](phase1/style.css), [phase1/app.js](phase1/app.js)
+- Funcionalidad: agregar película (texto), lista de pendientes, marcar como vista, lista de vistas, eliminar, persistencia local (`localStorage`).
+
+Para probarla, abre el archivo [phase1/index.html](phase1/index.html) en tu navegador.
+

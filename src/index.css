@@ -1,3 +1,25 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Base app styles (mobile-first) */
+html,body,#root{height:100%}
+body{
+	@apply bg-bgDark text-textLight antialiased;
+	font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.app-container{
+	@apply max-w-4xl mx-auto p-4;
+}
+
+/* Buttons */
+.btn-primary{ @apply bg-primary text-white px-4 py-2 rounded-lg shadow-sm }
+.btn-secondary{ @apply bg-secondary text-black px-3 py-2 rounded-lg }
+.btn-accent{ @apply bg-accent text-white px-3 py-2 rounded-lg }
+
+/* Utility for muted text */
+.muted{ color: theme('colors.textMuted') }
+
+/* Ensure focus states are visible for accessibility */
+button:focus, a:focus, input:focus, textarea:focus{ @apply outline-none ring-2 ring-primary/50 }
