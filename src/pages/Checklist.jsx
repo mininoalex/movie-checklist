@@ -6,6 +6,7 @@ import { es } from 'date-fns/locale';
 import { FiTrash2, FiCheck, FiFilter } from 'react-icons/fi';
 import Modal from '../components/common/Modal'
 import RatingStars from '../components/movies/RatingStars'
+import seedMovies from '../data/seedMovies'
 
 export default function Checklist(){
   const { movies, loading, update, remove } = useMovies();
@@ -72,6 +73,19 @@ export default function Checklist(){
 
   return (
     <div className="p-4 pb-32 max-w-6xl mx-auto">
+      <div className="flex justify-end mb-4">
+        <button
+          onClick={async () => {
+            if(!window.confirm('Cargar 10 películas de ejemplo? Esto las añadirá a la lista actual.')) return;
+            for(const s of seedMovies){
+              // ensure unique id when adding locally
+              const movie = { ...s, id: `${s.id}-${Date.now()}-${Math.floor(Math.random()*1000)}` };
+              await add(movie).catch(() => {});
+            }
+          }}
+          className="small-btn"
+        >Cargar 10 películas</button>
+      </div>
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-3xl font-bold">📋 Checklist</h2>
