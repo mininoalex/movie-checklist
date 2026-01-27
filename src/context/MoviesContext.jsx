@@ -19,8 +19,8 @@ export const MoviesProvider = ({ children }) => {
         setLoading(false);
       });
     }catch(e){
-      // Firebase not configured — fallback to seed20 (so app has initial data)
-      setMovies(seed20);
+      // Firebase not configured — fallback to empty list
+      setMovies([]);
       setLoading(false);
     }
 

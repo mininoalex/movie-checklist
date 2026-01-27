@@ -7,7 +7,6 @@ import { FiTrash2, FiCheck, FiFilter } from 'react-icons/fi';
 import Modal from '../components/common/Modal'
 import RatingStars from '../components/movies/RatingStars'
 import seedMovies from '../data/seedMovies';
-import seed2025 from '../data/seed2025';
 
 export default function Checklist(){
   const { movies, loading, add, update, remove } = useMovies();
@@ -26,13 +25,7 @@ export default function Checklist(){
   });
 
   const [modalOpen, setModalOpen] = useState(false);
-  const handleLoad2025 = async () => {
-    // Add each 2025 seed movie; ensure priority 'alta'
-    for (const s of seed2025) {
-      const movie = { ...s, id: `${s.id}-${Date.now()}-${Math.floor(Math.random()*1000)}`, prioridad: 'alta' };
-      await add(movie).catch(() => {});
-    }
-  };
+  
 
   const [modalMovie, setModalMovie] = useState(null);
   const [rating, setRating] = useState(0);
@@ -94,13 +87,7 @@ export default function Checklist(){
           }}
           className="small-btn"
         >Cargar 10 películas</button>
-        <button
-          onClick={async () => {
-            if(!window.confirm('Cargar 10 películas 2025? Esto las añadirá a la lista actual con prioridad ALTA.')) return;
-            await handleLoad2025();
-          }}
-          className="small-btn bg-primary text-white px-3 py-2 rounded"
-        >Cargar 10 películas 2025 (alta)</button>
+        
       </div>
       <div className="flex items-center justify-between mb-6">
         <div>
