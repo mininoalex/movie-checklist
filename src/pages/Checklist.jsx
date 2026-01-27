@@ -6,10 +6,11 @@ import { es } from 'date-fns/locale';
 import { FiTrash2, FiCheck, FiFilter } from 'react-icons/fi';
 import Modal from '../components/common/Modal'
 import RatingStars from '../components/movies/RatingStars'
-import seedMovies from '../data/seedMovies'
+import seedMovies from '../data/seedMovies';
+import seed2025 from '../data/seed2025';
 
 export default function Checklist(){
-  const { movies, loading, update, remove } = useMovies();
+  const { movies, loading, add, update, remove } = useMovies();
   const { user } = useAuth();
   const [filter, setFilter] = useState('todas'); // todas, alta, media, baja
 
@@ -25,6 +26,14 @@ export default function Checklist(){
   });
 
   const [modalOpen, setModalOpen] = useState(false);
+  const handleLoad2025 = async () => {
+    // Add each 2025 seed movie; ensure priority 'alta'
+    for (const s of seed2025) {
+      const movie = { ...s, id: `${s.id}-${Date.now()}-${Math.floor(Math.random()*1000)}`, prioridad: 'alta' };
+      await add(movie).catch(() => {});
+    }
+  };
+
   const [modalMovie, setModalMovie] = useState(null);
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
@@ -73,7 +82,7 @@ export default function Checklist(){
 
   return (
     <div className="p-4 pb-32 max-w-6xl mx-auto">
-      <div className="flex justify-end mb-4">
+      <div className="flex justify-end mb-4 space-x-2">
         <button
           onClick={async () => {
             if(!window.confirm('Cargar 10 películas de ejemplo? Esto las añadirá a la lista actual.')) return;
@@ -85,6 +94,13 @@ export default function Checklist(){
           }}
           className="small-btn"
         >Cargar 10 películas</button>
+        <button
+          onClick={async () => {
+            if(!window.confirm('Cargar 10 películas 2025? Esto las añadirá a la lista actual con prioridad ALTA.')) return;
+            await handleLoad2025();
+          }}
+          className="small-btn bg-primary text-white px-3 py-2 rounded"
+        >Cargar 10 películas 2025 (alta)</button>
       </div>
       <div className="flex items-center justify-between mb-6">
         <div>

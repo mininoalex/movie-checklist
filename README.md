@@ -26,3 +26,44 @@ He añadido una maqueta funcional local en `phase1/` para practicar la lógica b
 
 Para probarla, abre el archivo [phase1/index.html](phase1/index.html) en tu navegador.
 
+---
+
+## Configuración local del proyecto (desarrollo)
+
+1. Copiá el archivo `.env.example` a `.env` y completá las variables necesarias:
+
+```
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_DATABASE_URL=https://your_project_id-default-rtdb.firebaseio.com
+
+VITE_TMDB_API_KEY=your_tmdb_key
+VITE_TMDB_BASE_URL=https://api.themoviedb.org/3
+VITE_TMDB_IMAGE_BASE=https://image.tmdb.org/t/p/w500
+```
+
+2. Instalar dependencias (ya ejecutado en este repo):
+
+```bash
+npm install
+```
+
+3. Iniciar servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+4. Si usás Firebase: creá un proyecto en https://console.firebase.google.com/ y pegá las credenciales en `.env`.
+
+5. El primer acceso pedirá elegir `Usuario 1` o `Usuario 2` — esa selección se guarda en `localStorage`.
+
+6. Para subir cambios a GitHub ya hay un remoto configurado. Si querés crear otro remoto, ejecutá:
+
+```bash
+git remote add origin https://github.com/TU-USUARIO/movie-checklist.git
+git push -u origin main
+```
+
+

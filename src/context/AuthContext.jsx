@@ -15,7 +15,7 @@ export const AuthProvider = ({ children }) => {
     else localStorage.removeItem('moviecheck_user');
   }, [user]);
 
-  const chooseUser = (id) => setUser({ id });
+  const chooseUser = (userData) => setUser(userData);
 
   return (
     <AuthContext.Provider value={{ user, chooseUser, setUser }}>

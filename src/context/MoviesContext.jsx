@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import * as movieService from '../services/movieService';
 import { initFirebase } from '../services/firebase';
+import seed20 from '../data/seed20';
 
 const MoviesContext = createContext();
 
@@ -18,8 +19,8 @@ export const MoviesProvider = ({ children }) => {
         setLoading(false);
       });
     }catch(e){
-      // Firebase not configured — fallback to empty list
-      setMovies([]);
+      // Firebase not configured — fallback to seed20 (so app has initial data)
+      setMovies(seed20);
       setLoading(false);
     }
 
